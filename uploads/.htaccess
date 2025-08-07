@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ /peluqueria/index.php?/$1 [L]
+</IfModule>
+
+# Prevenir acceso directo a archivos PHP
+<Files *.php>
+    Deny from all
+</Files>
+
+# Ocultar listado de archivos
+Options -Indexes
